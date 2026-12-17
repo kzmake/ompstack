@@ -21,12 +21,13 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses SHA-256 object names, which actions/checkout handles from v6.0.3 on.
+      - uses: actions/checkout@v7
       # Installs the pnpm version that `packageManager` in package.json names.
       - uses: pnpm/action-setup@v6
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Move the pin to the newest upstream commit
         id: pin
