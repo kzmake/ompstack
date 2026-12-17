@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200" fill="none" role="img" aria-labelledby="title">
+  <title id="title">ompstack: pstack, regenerated for oh-my-pi</title>
+  <g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M130 58 178 80 130 102 82 80Z" fill="#0a0a0a" stroke="#0a0a0a"/>
+    <path d="M82 104 130 126 178 104" stroke="#0a0a0a"/>
+    <path d="M82 128 130 150 178 128" stroke="#a3a3a3"/>
+  </g>
+  <text x="212" y="116" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="60" textLength="286"><tspan fill="#737373">omp</tspan><tspan fill="#0a0a0a" font-weight="700">stack</tspan></text>
+  <text x="214" y="150" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" letter-spacing="0.5" fill="#737373">pstack, regenerated for oh-my-pi</text>
+</svg>

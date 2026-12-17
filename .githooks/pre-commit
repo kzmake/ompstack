@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+# Refuse a commit whose staged changes hold a secret.
+# Git runs this once the clone has `git config core.hooksPath .githooks`.
+
+set -euo pipefail
+
+# betterleaks exits with this code for findings, so any other failure means the scan did not run to the end.
+FOUND=10
+
+if command -v betterleaks > /dev/null; then
+  scan=(betterleaks)
+elif command -v mise > /dev/null; then
+  scan=(mise exec -- betterleaks)
+else
+  echo "pre-commit: betterleaks is not installed. Run \`mise install\` in this repository, or \`brew install betterleaks\`." >&2
+  exit 1
+fi
+
+args=(stdin --git-diff --redact --no-banner --log-level=warn "--exit-code=$FOUND")
+# betterleaks loads neither of these files on its own.
+if [ -f .betterleaks.toml ]; then args+=(--config .betterleaks.toml); fi
+if [ -f .betterleaksignore ]; then args+=(--ignore-file .betterleaksignore); fi
+
+status=0
+# --text keeps the bytes of a file that Git treats as binary in the patch. Without it such a file is one "Binary files differ" line and is not scanned.
+git diff --cached --text --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | "${scan[@]}" "${args[@]}" || status=$?
+
+if [ "$status" -eq "$FOUND" ]; then
+  echo "pre-commit: betterleaks found a secret in the staged changes, so nothing was committed." >&2
+  echo "pre-commit: remove it and stage again. For a value that is not a secret, add its fingerprint: printf '%s' '<value>' | betterleaks fingerprint >> .betterleaksignore" >&2
+  exit 1
+fi
+if [ "$status" -ne 0 ]; then
+  echo "pre-commit: the secret scan did not finish (exit $status), so nothing was committed. If betterleaks is missing, run \`mise install\`." >&2
+  exit 1
+fi

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="figure-width" content="880">
+<title>ompstack: how the adapter maps Cursor names to omp</title>
+<link rel="stylesheet" href="figure.css">
+<style>
+  .grid { display: grid; grid-template-columns: 282px 44px 1fr; gap: 8px 0; align-items: center; }
+  .head { padding: 0 2px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .from { justify-self: start; color: var(--muted); }
+  .to { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .to .cmd { font-weight: 600; color: var(--indigo); background: var(--indigo-bg); }
+  .to span { font-size: 12px; color: var(--muted); }
+</style>
+
+<div class="figure">
+  <div class="grid">
+    <div class="head" data-en="A pstack skill says (Cursor)" data-ja="pstack のスキルの記述(Cursor)"></div>
+    <div></div>
+    <div class="head" data-en="The adapter maps it to (omp)" data-ja="アダプタによる読み替え(omp)"></div>
+
+    <div class="cmd from">Task</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><div class="cmd">task</div><span data-en="one call, with a tasks[] list" data-ja="1 回の呼び出しに tasks[] を並べる"></span></div>
+
+    <div class="cmd from">AskQuestion</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><div class="cmd">ask</div><span data-en="one HTML form" data-ja="HTML フォーム 1 つ"></span></div>
+
+    <div class="cmd from">/poteto-mode</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><div class="cmd">/skill:poteto-mode</div><span data-en="or read skill://poteto-mode" data-ja="または skill://poteto-mode を読む"></span></div>
+
+    <div class="cmd from">subagent_type: generalPurpose</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><span data-en="leave agent out: omp's default task agent" data-ja="agent を省略する(omp の既定の task エージェント)"></span></div>
+
+    <div class="cmd from">claude-opus-5-5-xhigh-fast</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><div class="cmd">model: "&lt;provider/id&gt;:xhigh"</div><span data-en="with a mapped slug and per-call models on; otherwise no model" data-ja="slug の対応付けと呼び出しごとの指定が有効なとき。それ以外は指定なし"></span></div>
+
+    <div class="cmd from">~/.cursor/rules/pstack-models.mdc</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><div class="cmd">~/.omp/agent/rules/pstack-models.md</div></div>
+
+    <div class="cmd from">environment: "cloud"</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><div class="cmd">git worktree</div><span data-en="never an isolated task" data-ja="隔離タスクは使わない"></span></div>
+
+    <div class="cmd from">Cursor Automations</div>
+    <div class="arrow"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="to"><span data-en="skipped, with a one-line note in the reply" data-ja="返答に 1 行の注記を出してスキップする"></span></div>
+  </div>
+</div>
+
+<script src="figure.js"></script>
+</html>

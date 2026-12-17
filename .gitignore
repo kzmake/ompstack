@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# Sparse clone of upstream, pinned by upstream.lock.json. Rebuilt on demand.
+.upstream/

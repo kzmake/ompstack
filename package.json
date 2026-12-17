@@ -1,0 +1,37 @@
+{
+  "name": "ompstack",
+  "version": "0.1.0",
+  "description": "pstack for oh-my-pi: Cursor's pstack skills and agents, generated from upstream with an oh-my-pi adapter.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "homepage": "https://github.com/kzmake/ompstack",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kzmake/ompstack.git"
+  },
+  "keywords": [
+    "pi-package",
+    "omp-plugin",
+    "pstack",
+    "poteto-mode",
+    "skills",
+    "subagents"
+  ],
+  "omp": {
+    "name": "ompstack",
+    "description": "pstack skills and agents adapted for oh-my-pi."
+  },
+  "scripts": {
+    "sync": "node scripts/sync-upstream.mjs && node scripts/generate.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node scripts/generate.mjs --check",
+    "diagnose": "node scripts/diagnose.mjs",
+    "figures": "node scripts/render-figures.mjs",
+    "test": "node --test scripts/lib/render.test.mjs"
+  },
+  "packageManager": "pnpm@12.21.0",
+  "engines": {
+    "node": ">=20"
+  }
+}

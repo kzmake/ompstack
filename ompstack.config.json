@@ -1,0 +1,32 @@
+{
+  "upstream": {
+    "repo": "https://github.com/cursor/plugins.git",
+    "ref": "main",
+    "path": "pstack",
+    "web": "https://github.com/cursor/plugins",
+    "claudeTree": "harness/pstack/claude-code",
+    "claudeAdapter": "docs/harness/claude-code.md"
+  },
+  "adapter": {
+    "source": "adapter/oh-my-pi.md",
+    "skill": "pstack-omp-adapter",
+    "ignoredUpstreamRows": []
+  },
+  "skills": {
+    "exclude": []
+  },
+  "agents": {
+    "keep": ["name", "description"],
+    "drop": ["is_background", "model"],
+    "set": {
+      "poteto-agent": {
+        "model": ["@task"],
+        "thinking-level": "high"
+      }
+    },
+    "adapterLine": ["poteto-agent"]
+  },
+  "models": {
+    "slugs": {}
+  }
+}

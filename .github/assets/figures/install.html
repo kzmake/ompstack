@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="figure-width" content="880">
+<title>ompstack: install</title>
+<link rel="stylesheet" href="figure.css">
+<style>
+  .where { width: 44px; text-align: center; }
+  .warn { background: transparent; color: var(--amber); border: 1.5px solid var(--amber-border); box-sizing: border-box; line-height: 21px; }
+</style>
+
+<div class="figure col">
+  <div class="card step">
+    <div class="num">1</div>
+    <div class="col grow">
+      <b data-en="Install the plugin" data-ja="プラグインをインストールする"></b>
+      <span data-en="omp fetches this repository and loads its skills/ and agents/." data-ja="omp がこのリポジトリを取得し、skills/ と agents/ を読み込みます。"></span>
+    </div>
+    <span class="chip where">shell</span>
+    <div class="cmd">omp plugin install github:kzmake/ompstack</div>
+  </div>
+  <div class="arrow down left"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+
+  <div class="card step">
+    <div class="num">2</div>
+    <div class="col grow">
+      <b data-en="Pick models (optional)" data-ja="モデルを選ぶ(任意)"></b>
+      <span data-en="It works without this. Run it to give each pstack role its own model." data-ja="設定しなくても動きます。役割ごとにモデルを分けたいときに実行します。"></span>
+    </div>
+    <span class="chip where">omp</span>
+    <div class="cmd">/skill:setup-pstack</div>
+  </div>
+  <div class="arrow down left"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+
+  <div class="card step tone indigo">
+    <div class="num">3</div>
+    <div class="col grow">
+      <b class="title" data-en="Give it a task" data-ja="タスクを渡す"></b>
+      <span data-en="Say the goal and how you will check it." data-ja="ゴールと、その確かめ方を伝えます。"></span>
+    </div>
+    <span class="chip where">omp</span>
+    <div class="cmd" data-en="/skill:poteto-mode &lt;goal&gt;" data-ja="/skill:poteto-mode &lt;ゴール&gt;"></div>
+  </div>
+
+  <div class="card step dashed tone amber" style="margin-top: 16px">
+    <div class="num warn">!</div>
+    <div class="col grow">
+      <b class="title" data-en="Copied pstack into ~/.omp/agent by hand before?" data-ja="以前、pstack を ~/.omp/agent に手でコピーしましたか?"></b>
+      <span data-en="omp loads those copies ahead of the plugin. In a clone of this repository, this lists them and prints how to move them aside." data-ja="omp はそのコピーをプラグインより優先します。このリポジトリを clone した中で実行すると、一覧と退避方法を表示します。"></span>
+    </div>
+    <span class="chip where">shell</span>
+    <div class="cmd">pnpm diagnose</div>
+  </div>
+</div>
+
+<script src="figure.js"></script>
+</html>

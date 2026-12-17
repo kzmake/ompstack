@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="figure-width" content="880">
+<title>ompstack: /skill:poteto-help</title>
+<link rel="stylesheet" href="figure.css">
+<style>
+  .topics { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin-top: 2px; }
+  .topics .chip { font-family: inherit; font-size: 11.5px; }
+</style>
+
+<div class="figure">
+  <div class="io">
+    <div class="col">
+      <div class="label" data-en="You send" data-ja="送るもの"></div>
+      <div class="card tone sky">
+        <div class="cmd" data-en="/skill:poteto-help &lt;question&gt;" data-ja="/skill:poteto-help &lt;質問&gt;"></div>
+        <span data-en="Such as: which skill should I use to review this branch?" data-ja="例: このブランチのレビューにはどのスキルを使えばいい?"></span>
+      </div>
+    </div>
+    <div class="arrow" style="padding-top: 26px"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="col">
+      <div class="label" data-en="The skill" data-ja="スキルがすること"></div>
+      <div class="card">
+        <b data-en="Works out which of five needs it is" data-ja="5 つのうち、どの相談かを見極める"></b>
+        <div class="topics">
+          <span class="chip" data-en="Get set up" data-ja="セットアップする"></span>
+          <span class="chip" data-en="Start a task with poteto-mode" data-ja="poteto-mode でタスクを始める"></span>
+          <span class="chip" data-en="Pick a skill for a situation" data-ja="状況に合うスキルを選ぶ"></span>
+          <span class="chip" data-en="Fix a run that went wrong" data-ja="うまくいかなかった実行を立て直す"></span>
+          <span class="chip" data-en="Make pstack my own" data-ja="pstack を自分用に育てる"></span>
+        </div>
+        <span data-en="When the need is unclear, it asks one multiple-choice question." data-ja="はっきりしないときは、選択式の質問を 1 つだけします。"></span>
+      </div>
+    </div>
+    <div class="arrow" style="padding-top: 26px"><svg width="32" height="12" viewBox="0 0 32 12"><path d="M2 6h26M22 1l6 5-6 5"/></svg></div>
+    <div class="col">
+      <div class="label" data-en="You get" data-ja="受け取るもの"></div>
+      <div class="card tone green">
+        <b data-en="The answer, a prompt to send, and its source" data-ja="答えと、送るプロンプトと、その出典"></b>
+        <span data-en="For a question it does not start the work. A pstack run spends real tokens, so you send the prompt when you are ready." data-ja="質問に対しては作業を始めません。pstack の実行はトークンを使うので、準備ができたらあなたがプロンプトを送ります。"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="figure.js"></script>
+</html>

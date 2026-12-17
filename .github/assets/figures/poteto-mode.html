@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="figure-width" content="880">
+<title>ompstack: /skill:poteto-mode</title>
+<link rel="stylesheet" href="figure.css">
+<style>
+  .step .chips { margin-top: 0; justify-content: flex-end; max-width: 410px; }
+  .foot { margin-top: 14px; }
+</style>
+
+<div class="figure col">
+  <div class="label" data-en="You send" data-ja="送るもの"></div>
+  <div class="card step tone sky">
+    <div class="col grow">
+      <b class="title" data-en="A goal, and how you will check it" data-ja="ゴールと、その確かめ方"></b>
+      <span data-en="You do not name a playbook or list skills." data-ja="プレイブックやスキルの名前を挙げる必要はありません。"></span>
+    </div>
+    <div class="cmd" data-en="/skill:poteto-mode &lt;goal, and how to check it&gt;" data-ja="/skill:poteto-mode &lt;ゴールと、その確かめ方&gt;"></div>
+  </div>
+
+  <div class="label" style="margin-top: 18px" data-en="The skill" data-ja="スキルがすること"></div>
+  <div class="card step">
+    <div class="num">1</div>
+    <div class="col grow">
+      <b data-en="Restates your goal" data-ja="ゴールを言い直す"></b>
+      <span data-en="And the smallest change that meets it." data-ja="それを満たす最小の変更も合わせて述べます。"></span>
+    </div>
+  </div>
+  <div class="arrow down left"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step">
+    <div class="num">2</div>
+    <div class="col grow">
+      <b data-en="Picks a playbook" data-ja="プレイブックを選ぶ"></b>
+      <span data-en="And copies its steps into the todo list." data-ja="その手順を todo リストに写します。"></span>
+    </div>
+    <div class="chips">
+      <span class="chip">bug-fix</span><span class="chip">feature</span><span class="chip">refactoring</span><span class="chip">investigation</span><span class="chip">perf-issue</span><span class="chip">prototype</span><span class="chip">shipping</span><span class="chip">…</span>
+    </div>
+  </div>
+  <div class="arrow down left"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step">
+    <div class="num">3</div>
+    <div class="col grow">
+      <b data-en="Runs the steps" data-ja="手順を実行する"></b>
+      <span data-en="It calls other skills as the steps need them and spawns poteto-agent subagents." data-ja="手順に応じて他のスキルを使い、poteto-agent のサブエージェントを起動します。"></span>
+    </div>
+    <div class="chips">
+      <span class="chip">architect</span><span class="chip">arena</span><span class="chip">swarm</span><span class="chip">interrogate</span><span class="chip">unslop</span><span class="chip">no-comments</span><span class="chip">…</span>
+    </div>
+  </div>
+  <div class="arrow down left"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step">
+    <div class="num">4</div>
+    <div class="col grow">
+      <b data-en="Proves it works" data-ja="動くことを証明する"></b>
+      <span data-en="Against the real artifact, not a proxy or &quot;it compiles&quot;." data-ja="代用品や「コンパイルが通る」ではなく、実物で確かめます。"></span>
+    </div>
+  </div>
+  <div class="arrow down left"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step">
+    <div class="num">5</div>
+    <div class="col grow">
+      <b data-en="Reports" data-ja="報告する"></b>
+      <span data-en="What changes for you, the evidence for each claim, and each principle that shaped a decision." data-ja="あなたにとって何が変わるか、各主張の証拠、判断を左右した原則を伝えます。"></span>
+    </div>
+  </div>
+
+  <div class="note foot" data-en="It goes ahead on reversible work without asking. It always pauses for irreversible writes: a force-push to a shared branch, a deploy, data deletion, a message to a customer." data-ja="取り消せる作業は確認なしで進めます。取り消せない書き込み(共有ブランチへの force-push、デプロイ、データ削除、顧客へのメッセージ)の前では必ず止まります。"></div>
+</div>
+
+<script src="figure.js"></script>
+</html>

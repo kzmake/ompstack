@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="figure-width" content="880">
+<title>ompstack: set up models</title>
+<link rel="stylesheet" href="figure.css">
+<style>
+  .arrow.down { justify-content: flex-start; padding-left: 22px; }
+  .section { margin-top: 18px; }
+  .offer > b { font-size: 12.5px; }
+</style>
+
+<div class="figure col">
+  <div class="label" data-en="Works as installed" data-ja="インストールしたままで動く"></div>
+  <div class="card step tone green">
+    <div class="col grow">
+      <b class="title" data-en="Nothing to set up" data-ja="設定は不要"></b>
+      <span data-en="Every pstack subagent runs on poteto-agent's model, which is omp's task role, or on your session's model." data-ja="pstack のサブエージェントはすべて、poteto-agent のモデル(omp の task ロール)か、セッションのモデルで動きます。"></span>
+    </div>
+    <div class="cmd">task.perCallModel: off</div>
+  </div>
+
+  <div class="label section" data-en="A model per role (optional)" data-ja="役割ごとにモデルを分ける(任意)"></div>
+  <div class="card step">
+    <div class="num">1</div>
+    <div class="col grow">
+      <b data-en="Let a task call pick its model" data-ja="task 呼び出しごとのモデル指定を許可する"></b>
+      <span data-en="omp refuses a per-call model until you turn this on." data-ja="有効にするまで、omp は呼び出しごとのモデル指定を拒否します。"></span>
+    </div>
+    <div class="cmd">omp config set task.perCallModel on</div>
+  </div>
+  <div class="arrow down"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step">
+    <div class="num">2</div>
+    <div class="col grow">
+      <b data-en="Approve the models" data-ja="使ってよいモデルを登録する"></b>
+      <span data-en="In ~/.omp/agent/config.yml. A role can then pick a model that appears here." data-ja="~/.omp/agent/config.yml に書きます。役割は、ここに出てくるモデルを選べるようになります。"></span>
+    </div>
+    <div class="cmd">modelRoles:
+  pstack_deep: &lt;provider/model-id&gt;:xhigh</div>
+  </div>
+  <div class="arrow down"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step">
+    <div class="num">3</div>
+    <div class="col grow">
+      <b data-en="Run setup in omp" data-ja="omp の中で setup を実行する"></b>
+      <span data-en="It lists the approved models, asks for a reasoning budget, and shows each role." data-ja="登録済みのモデルを挙げ、推論の予算を尋ね、役割ごとの割り当てを見せます。"></span>
+    </div>
+    <div class="cmd">/skill:setup-pstack</div>
+  </div>
+  <div class="arrow down"><svg width="12" height="26" viewBox="0 0 12 26"><path d="M6 2v20M1 16l5 6 5-6"/></svg></div>
+  <div class="card step tone indigo">
+    <div class="col grow">
+      <b class="title" data-en="It writes one line per role" data-ja="役割ごとに 1 行を書き出す"></b>
+      <span data-en="omp loads this rule into every new session, so each role starts its subagents on its model." data-ja="omp がこのルールを新しいセッションごとに読み込み、各役割が自分のモデルでサブエージェントを起動します。"></span>
+    </div>
+    <div class="cmd">~/.omp/agent/rules/pstack-models.md</div>
+  </div>
+
+  <div class="label section" data-en="Offered once at the end of setup" data-ja="setup の最後に一度だけ提案される"></div>
+  <div class="row gap">
+    <div class="card grow offer tone sky">
+      <b>/skill:create-verification-skill</b>
+      <span data-en="Generates a project skill that teaches agents to drive your real app, so they can prove a change works." data-ja="エージェントが実際のアプリを操作して変更が動くことを証明できるようにする、プロジェクト用のスキルを生成します。"></span>
+    </div>
+    <div class="card grow offer tone sky">
+      <b>/skill:create-formal-verification-skill</b>
+      <span data-en="Generates a project skill that formally verifies a key property of your code in every case in scope." data-ja="コードの重要な性質を、対象範囲のすべての場合について形式検証する、プロジェクト用のスキルを生成します。"></span>
+    </div>
+  </div>
+</div>
+
+<script src="figure.js"></script>
+</html>

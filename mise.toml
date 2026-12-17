@@ -1,0 +1,6 @@
+# Tools this repository needs beyond Node and pnpm. Install them with `mise install`.
+[tools]
+# Scans staged changes for secrets in the pre-commit hook.
+betterleaks = "2.0.2"
+# Shrinks the README figures that `pnpm figures` renders.
+oxipng = "10.2.1"

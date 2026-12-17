@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<meta name="figure-width" content="880">
+<title>ompstack: what the generator rewrites</title>
+<link rel="stylesheet" href="figure.css">
+<style>
+  .grid { display: grid; grid-template-columns: 104px 1fr 36px 1fr; gap: 10px 0; align-items: stretch; }
+  .head { padding: 0 2px 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .what { display: flex; flex-direction: column; justify-content: center; padding-right: 12px; }
+  .what b { font-size: 13.5px; }
+  .what span { font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+  .code { display: block; padding: 10px 12px; font-size: 11.5px; line-height: 1.6; }
+  .code .same { color: var(--muted); }
+  .code .gone { color: var(--rose); text-decoration: line-through; }
+  .code .new { color: var(--green); font-weight: 700; }
+  .grid .arrow { width: 36px; }
+  .foot { margin-top: 14px; }
+</style>
+
+<div class="figure">
+  <div class="grid">
+    <div></div>
+    <div class="head" data-en="pstack · upstream" data-ja="pstack · upstream"></div>
+    <div></div>
+    <div class="head" data-en="ompstack · generated" data-ja="ompstack · 生成物"></div>
+
+    <div class="what">
+      <b data-en="Adapter line" data-ja="アダプタ行"></b>
+      <span data-en="under the H1" data-ja="H1 の直下"></span>
+    </div>
+    <div class="cmd code"><span class="same"># Arena
+
+Open a todolist with one entry…</span></div>
+    <div class="arrow"><svg width="28" height="12" viewBox="0 0 28 12"><path d="M2 6h22M18 1l6 5-6 5"/></svg></div>
+    <div class="cmd code"><span class="same"># Arena
+
+</span><span class="new">In oh-my-pi, read
+`skill://pstack-omp-adapter` once…</span><span class="same">
+
+Open a todolist with one entry…</span></div>
+
+    <div class="what">
+      <b data-en="Links" data-ja="リンク"></b>
+      <span data-en="between skills" data-ja="スキル間"></span>
+    </div>
+    <div class="cmd code"><span class="same">[`/arena`](</span><span class="gone">../arena/SKILL.md</span><span class="same">)</span></div>
+    <div class="arrow"><svg width="28" height="12" viewBox="0 0 28 12"><path d="M2 6h22M18 1l6 5-6 5"/></svg></div>
+    <div class="cmd code"><span class="same">[`/arena`](</span><span class="new">skill://arena</span><span class="same">)</span></div>
+
+    <div class="what">
+      <b data-en="Agents" data-ja="エージェント"></b>
+      <span data-en="frontmatter" data-ja="frontmatter"></span>
+    </div>
+    <div class="cmd code"><span class="same">name: poteto-agent
+</span><span class="gone">is_background: true</span>
+<span class="gone">model: claude-opus-5-5-xhigh-fast</span></div>
+    <div class="arrow"><svg width="28" height="12" viewBox="0 0 28 12"><path d="M2 6h22M18 1l6 5-6 5"/></svg></div>
+    <div class="cmd code"><span class="same">name: poteto-agent
+</span><span class="new">model:
+  - "@task"
+thinking-level: "high"</span></div>
+
+    <div class="what">
+      <b data-en="Docs" data-ja="ドキュメント"></b>
+      <span data-en="guide, README" data-ja="ガイド、README"></span>
+    </div>
+    <div class="cmd code"><span class="gone">docs/guide/</span><span class="same">01-setup.md</span></div>
+    <div class="arrow"><svg width="28" height="12" viewBox="0 0 28 12"><path d="M2 6h22M18 1l6 5-6 5"/></svg></div>
+    <div class="cmd code"><span class="new">skill://pstack-omp-adapter/guide/</span><span class="same">01-setup.md</span></div>
+  </div>
+
+  <div class="note foot" data-en="Everything else in a skill is copied byte for byte. The Cursor names stay in the text, and the adapter explains them." data-ja="スキル本文のそれ以外の部分は 1 バイトも変えずにコピーします。Cursor の名前は本文に残り、アダプタがその読み替えを説明します。"></div>
+</div>
+
+<script src="figure.js"></script>
+</html>
