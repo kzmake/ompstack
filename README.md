@@ -31,7 +31,8 @@ ompstack is [pstack](https://github.com/cursor/plugins/tree/main/pstack), Cursor
 </p>
 
 ```sh
-omp plugin install github:kzmake/ompstack
+omp plugin install github:kzmake/ompstack   # follows the default branch, main
+omp plugin upgrade ompstack                 # later, to take the newest commit
 ```
 
 ### What you get
@@ -61,8 +62,8 @@ omp config set task.perCallModel on
 ```yaml
 # ~/.omp/agent/config.yml
 modelRoles:
-  pstack_deep: anthropic/claude-opus-5-5:xhigh
-  pstack_wide: anthropic/claude-fable-5-2:high
+  pstack_deep: deepseek-v4.1-flash-1214:max
+  pstack_wide: deepseek-v4.1-flash-1214:xhigh
 ```
 
 ## Use pstack
@@ -184,7 +185,7 @@ pstack's text stays in Cursor's vocabulary. ompstack adds one page, [`adapter/oh
 
 <br>
 
-`/skill:setup-pstack` writes `~/.omp/agent/rules/pstack-models.md`. By hand it looks like this. A value is `<provider/model-id> <effort>` or `inherit-parent`. omp accepts a model that appears as a `modelRoles` value, the session's own model, and the model in the spawned agent's own definition.
+`/skill:setup-pstack` writes `~/.omp/agent/rules/pstack-models.md`. By hand it looks like this. A value is `<provider/model-id> <effort>` or `inherit-parent`. Write the model with its provider, as `omp models` lists it. omp accepts a model that appears as a `modelRoles` value, the session's own model, and the model in the spawned agent's own definition.
 
 ```md
 ---
@@ -194,9 +195,9 @@ alwaysApply: true
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # defaults: 3
 # budget: large (xhigh)
-feature, refactoring: anthropic/claude-opus-5-5 xhigh
-bug-fix: anthropic/claude-opus-5-5 xhigh
-arena runners: anthropic/claude-fable-5-2 high, anthropic/claude-opus-5-5 high, inherit-parent
+feature, refactoring: deepseek/deepseek-v4.1-flash-1214 xhigh
+bug-fix: deepseek/deepseek-v4.1-flash-1214 xhigh
+arena runners: deepseek/deepseek-v4.1-flash-1214 xhigh, deepseek/deepseek-v4.1-flash-1214 high, inherit-parent
 swarm workers: inherit-parent
 ```
 
@@ -230,7 +231,7 @@ Everything that differs for omp lives in [`ompstack.config.json`](./ompstack.con
 | `agents.keep`, `drop` | Agent frontmatter keys to keep and to drop. A key in neither list fails the build. |
 | `agents.set.<name>` | omp frontmatter to add to that agent. `model` takes an omp model or a role such as `@task` or `@slow`. |
 | `agents.adapterLine` | Agents whose body gets the adapter line. |
-| `models.slugs` | Maps the start of a Cursor slug to an omp model id, such as `{ "claude-opus-5-5": "anthropic/claude-opus-5-5" }`. A role with no line in the rule file looks up its skill's default slug here. With an empty map, a default slug means no model. |
+| `models.slugs` | Maps the start of a Cursor slug to an omp model id, such as `{ "claude-opus-5-5": "deepseek/deepseek-v4.1-flash-1214" }`. A role with no line in the rule file looks up its skill's default slug here. With an empty map, a default slug means no model. |
 
 </details>
 

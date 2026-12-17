@@ -31,7 +31,8 @@ ompstack は、Cursor 向けのスキルとサブエージェント集 [pstack](
 </p>
 
 ```sh
-omp plugin install github:kzmake/ompstack
+omp plugin install github:kzmake/ompstack   # 既定ブランチ(main)を取得する
+omp plugin upgrade ompstack                 # あとで最新の commit に更新する
 ```
 
 ### インストールで入るもの
@@ -61,8 +62,8 @@ omp config set task.perCallModel on
 ```yaml
 # ~/.omp/agent/config.yml
 modelRoles:
-  pstack_deep: anthropic/claude-opus-5-5:xhigh
-  pstack_wide: anthropic/claude-fable-5-2:high
+  pstack_deep: deepseek-v4.1-flash-1214:max
+  pstack_wide: deepseek-v4.1-flash-1214:xhigh
 ```
 
 ## pstack の使い方
@@ -184,7 +185,7 @@ pstack の本文は Cursor の用語のままです。ompstack は、Cursor の�
 
 <br>
 
-`/skill:setup-pstack` が `~/.omp/agent/rules/pstack-models.md` を書き出します。手で書く場合は次の形です。値は `<provider/model-id> <effort>` か `inherit-parent` です。omp が受け付けるのは、`modelRoles` に値として書かれたモデル、セッション自身のモデル、起動するエージェント自身の定義にあるモデルです。
+`/skill:setup-pstack` が `~/.omp/agent/rules/pstack-models.md` を書き出します。手で書く場合は次の形です。値は `<provider/model-id> <effort>` か `inherit-parent` です。モデルは、`omp models` の一覧に出るとおりプロバイダ付きで書きます。omp が受け付けるのは、`modelRoles` に値として書かれたモデル、セッション自身のモデル、起動するエージェント自身の定義にあるモデルです。
 
 ```md
 ---
@@ -194,9 +195,9 @@ alwaysApply: true
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # defaults: 3
 # budget: large (xhigh)
-feature, refactoring: anthropic/claude-opus-5-5 xhigh
-bug-fix: anthropic/claude-opus-5-5 xhigh
-arena runners: anthropic/claude-fable-5-2 high, anthropic/claude-opus-5-5 high, inherit-parent
+feature, refactoring: deepseek/deepseek-v4.1-flash-1214 xhigh
+bug-fix: deepseek/deepseek-v4.1-flash-1214 xhigh
+arena runners: deepseek/deepseek-v4.1-flash-1214 xhigh, deepseek/deepseek-v4.1-flash-1214 high, inherit-parent
 swarm workers: inherit-parent
 ```
 
@@ -230,7 +231,7 @@ omp 向けに変える点は、すべて [`ompstack.config.json`](./ompstack.con
 | `agents.keep`、`drop` | エージェントの frontmatter で残すキーと落とすキー。どちらにも無いキーがあるとビルドが失敗します。 |
 | `agents.set.<name>` | そのエージェントに足す omp 用の frontmatter。`model` には omp のモデルか、`@task` や `@slow` などのロールを書きます。 |
 | `agents.adapterLine` | 本文にアダプタ行を入れるエージェント。 |
-| `models.slugs` | Cursor の slug の先頭部分から omp のモデル ID への対応。例: `{ "claude-opus-5-5": "anthropic/claude-opus-5-5" }`。ルールファイルに行が無い役割は、スキルの既定 slug をここで引きます。空の場合、既定 slug は「モデル指定なし」になります。 |
+| `models.slugs` | Cursor の slug の先頭部分から omp のモデル ID への対応。例: `{ "claude-opus-5-5": "deepseek/deepseek-v4.1-flash-1214" }`。ルールファイルに行が無い役割は、スキルの既定 slug をここで引きます。空の場合、既定 slug は「モデル指定なし」になります。 |
 
 </details>
 

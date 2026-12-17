@@ -52,7 +52,7 @@ The `task` schema has a `model` field only when the user set `task.perCallModel:
 | A `gemini-*` or other non-Claude slug | The same lookup. omp runs other vendors' models too, so a slug with a row maps like a Claude slug. With no row, omit `model` and say so. |
 | `auto` or `inherit-parent` | Omit `model`. Where a skill says to spawn `generalPurpose` for these values, keep `poteto-agent` when the skill would otherwise spawn it. Cursor's `poteto-agent` pins a model and this plugin's does not, so it already runs on the model that the default agent gets. |
 | The `pstack-models.mdc` rule, `~/.cursor/rules/pstack-models.mdc` | `~/.omp/agent/rules/pstack-models.md`. omp loads a rule that has `alwaysApply: true` into every new session and its subagents, so its role lines are already in context. If they are not, read the file. If the file or the role's line is missing, use the skill's default slug. |
-| A role value `<model> <effort>`, such as `opus high` | In omp, `<model>` is an approved `provider/model-id`, so the value reads `anthropic/claude-opus-5-5 high`. Pass `model: "anthropic/claude-opus-5-5:high"` when the `task` schema has a `model` field. Otherwise omit `model` and say so. |
+| A role value `<model> <effort>`, such as `opus high` | In omp, `<model>` is an approved `provider/model-id`, so the value reads `deepseek/deepseek-v4.1-flash-1214 high`. Pass `model: "deepseek/deepseek-v4.1-flash-1214:high"` when the `task` schema has a `model` field. Otherwise omit `model` and say so. |
 
 {{slug_table}}
 
@@ -60,7 +60,7 @@ The `task` schema has a `model` field only when the user set `task.perCallModel:
 
 omp loads every `.md` file in `~/.omp/agent/rules/` that has `alwaysApply: true` into each new session, so `setup-pstack` writes its rule there. Follow its steps with these changes:
 
-- Detect. The detected models are the approved models that the `task` tool description lists, each at the efforts `low`, `medium`, `high` and `xhigh`. Write a real model as `<provider/model-id> <effort>`, such as `anthropic/claude-opus-5-5 xhigh`. The effort is the last token, so the budget step works as written. With no `model` field in the `task` schema, nothing is detected. Then tell the user that omp runs every pstack role on its agent's model until they set `task.perCallModel: on` and name the models under `modelRoles` in `~/.omp/agent/config.yml`. Write no rule, and skip steps 2 to 6.
+- Detect. The detected models are the approved models that the `task` tool description lists, each at the efforts `low`, `medium`, `high` and `xhigh`. Write a real model as `<provider/model-id> <effort>`, such as `deepseek/deepseek-v4.1-flash-1214 xhigh`. The effort is the last token, so the budget step works as written. With no `model` field in the `task` schema, nothing is detected. Then tell the user that omp runs every pstack role on its agent's model until they set `task.perCallModel: on` and name the models under `modelRoles` in `~/.omp/agent/config.yml`. Write no rule, and skip steps 2 to 6.
 - Defaults. Map each default slug with the Models rows. A slug with a row in the slug table is `<omp model> <effort>`, and a slug with no row is `inherit-parent`.
 - Write. Write `~/.omp/agent/rules/pstack-models.md` with the frontmatter that step 5 shows, then the comment lines, the `# budget` line, and one line per role from step 5. Overwrite the whole file. Never put the role lines in `AGENTS.md`.
 
