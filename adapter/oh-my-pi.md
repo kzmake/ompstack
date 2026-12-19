@@ -10,7 +10,7 @@ pstack skills use Cursor names. In oh-my-pi (omp), read this file once per sessi
 
 `<pstack>` means this plugin. omp serves its files through `skill://` URLs, so never search the disk for them. See Paths.
 
-pstack is installed here as the omp plugin `ompstack`. Where a skill or the guide tells the user how to install or update pstack in Cursor or Claude Code, give the omp command instead: `omp plugin install github:kzmake/ompstack` installs it and `omp plugin upgrade ompstack` updates it.
+pstack is installed here as the omp plugin `ompstack`. Where a skill or the guide tells the user how to install or update pstack in Cursor or Claude Code, give the omp command instead: `omp plugin install github:kzmake/ompstack#main` installs it and `omp plugin upgrade ompstack` updates it.
 
 ## Tools
 

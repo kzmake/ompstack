@@ -5,9 +5,11 @@
 <title>ompstack: how the plugin is generated</title>
 <link rel="stylesheet" href="figure.css">
 <style>
-  .node { height: 64px; }
-  .inputs { gap: 24px; width: 250px; }
-  .via { flex-direction: column; gap: 6px; height: 64px; font: 11.5px/1 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; color: var(--muted); }
+  .node { height: 48px; padding: 6px 14px; gap: 1px; }
+  .node > b { font-size: 12.5px; }
+  .node > span { font-size: 11px; line-height: 1.35; }
+  .inputs { gap: 8px; width: 250px; }
+  .via { flex-direction: column; gap: 5px; height: 48px; font: 11px/1 ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; color: var(--muted); }
   .via svg { color: var(--faint); }
 </style>
 
@@ -25,7 +27,7 @@
       <b>upstream.lock.json</b>
       <span data-en="the pinned upstream commit" data-ja="固定した upstream の commit"></span>
     </div>
-    <div class="card node tone indigo">
+    <div class="card node tone violet">
       <b>adapter/oh-my-pi.md</b>
       <span data-en="maps Cursor names to omp" data-ja="Cursor の名前を omp に読み替える"></span>
     </div>
@@ -34,8 +36,8 @@
       <span data-en="what differs for omp" data-ja="omp 向けに変える点"></span>
     </div>
   </div>
-  <svg class="line" width="40" height="240" viewBox="0 0 40 240" style="flex: none"><path d="M4 32h20q12 0 12 12v152q0 12-12 12H4M4 120h32"/></svg>
-  <div class="row center" style="height: 240px">
+  <svg class="line" width="40" height="160" viewBox="0 0 40 160" style="flex: none"><path d="M4 24h20q12 0 12 12v88q0 12-12 12H4M4 80h32"/></svg>
+  <div class="row center" style="height: 160px">
     <div class="arrow via" style="width: 100px">
       pnpm generate
       <svg width="100" height="12" viewBox="0 0 100 12"><path d="M0 6h95M89 1l6 5-6 5"/></svg>

@@ -43,14 +43,29 @@ export function checkout(upstream, rev) {
     git("remote", "add", "origin", upstream.repo);
   }
   git("sparse-checkout", "set", "--cone", ...trackedPaths(upstream));
-  git("fetch", "--quiet", "--depth", "1", "--filter=blob:none", "origin", rev);
+  // The history comes without file contents, so it is small. It tells when upstream last changed pstack.
+  const deepen = attempt("rev-parse", "--is-shallow-repository") === "true" ? ["--unshallow"] : [];
+  git("fetch", "--quiet", "--filter=blob:none", ...deepen, "origin", rev);
   git("checkout", "--quiet", "--force", "--detach", "FETCH_HEAD");
   git("clean", "--quiet", "-fdx");
   const found = trees(upstream);
   for (const [path, tree] of Object.entries(found)) {
     if (!tree) throw new Error(`${upstream.repo}@${rev} has no ${path}`);
   }
-  return { commit: git("rev-parse", "HEAD"), committedAt: git("log", "-1", "--format=%cI"), trees: found };
+  const updated = Number(git("log", "-1", "--format=%ct", "HEAD", "--", upstream.path));
+  return {
+    commit: git("rev-parse", "HEAD"),
+    committedAt: git("log", "-1", "--format=%cI"),
+    updatedAt: new Date(updated * 1000).toISOString(),
+    trees: found,
+  };
+}
+
+// The plugin's version: the UTC date on which upstream last changed pstack, as year.month.day.
+// Each part is a plain number, so the result is a valid semantic version.
+export function versionOf(updatedAt) {
+  const date = new Date(updatedAt);
+  return `${date.getUTCFullYear()}.${date.getUTCMonth() + 1}.${date.getUTCDate()}`;
 }
 
 // Make the cache hold exactly what the lock pins, fetching the pinned commit when it does not.

@@ -1,6 +1,6 @@
 {
   "name": "ompstack",
-  "version": "0.1.0",
+  "version": "2026.12.4",
   "description": "pstack for oh-my-pi: Cursor's pstack skills and agents, generated from upstream with an oh-my-pi adapter.",
   "license": "MIT",
   "private": true,
@@ -28,7 +28,7 @@
     "check": "node scripts/generate.mjs --check",
     "diagnose": "node scripts/diagnose.mjs",
     "figures": "node scripts/render-figures.mjs",
-    "test": "node --test scripts/lib/render.test.mjs"
+    "test": "node --test scripts/lib/render.test.mjs scripts/lib/upstream.test.mjs"
   },
   "packageManager": "pnpm@12.21.0",
   "engines": {

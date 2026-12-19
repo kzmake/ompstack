@@ -91,7 +91,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git switch --create "$BRANCH"
-            git add --all upstream.lock.json skills agents
+            git add --all upstream.lock.json package.json skills agents
             git commit --message "Sync upstream pstack $version (${commit:0:12})"
             git push origin "$BRANCH"
           fi

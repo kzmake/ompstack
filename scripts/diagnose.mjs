@@ -20,7 +20,7 @@ const same = (a, b) => readFileSync(a).equals(readFileSync(b));
 function installed() {
   const lock = join(configRoot, "plugins", "omp-plugins.lock.json");
   const state = existsSync(lock) ? readJson(lock).plugins?.[plugin] : undefined;
-  if (!state) say("warn", `${plugin} is not installed. Run \`omp plugin install github:kzmake/${plugin}\`, or \`omp plugin link ${ROOT}\` to use this checkout.`);
+  if (!state) say("warn", `${plugin} is not installed. Run \`omp plugin install github:kzmake/${plugin}#main\`, or \`omp plugin link ${ROOT}\` to use this checkout.`);
   else if (!state.enabled) say("warn", `${plugin} is installed but disabled. Run \`omp plugin enable ${plugin}\`.`);
   else say("ok", `${plugin} ${state.version} is installed and enabled.`);
 }

@@ -1,7 +1,7 @@
 /* Shared by the figure sources in this folder.
    Each figure is a rounded panel with its own background, in a light and a dark variant.
-   Color carries meaning: sky is what you send, indigo is the main action, green is a result,
-   amber is optional or a caution, rose is something removed. */
+   Color carries meaning: sky is what you send, violet (oh-my-pi's color) is the main action,
+   green is a result, amber is optional or a caution, rose is something removed. */
 
 :root {
   --bg: #f8fafc;
@@ -12,10 +12,10 @@
   --muted: #64748b;
   --faint: #94a3b8;
   --soft: rgb(15 23 42 / 0.06);
-  --num: #6366f1;
+  --num: #8b5cf6;
   --num-ink: #ffffff;
 
-  --indigo: #4f46e5; --indigo-bg: #eef2ff; --indigo-border: #c7d2fe;
+  --violet: #7c3aed; --violet-bg: #f5f3ff; --violet-border: #ddd6fe;
   --sky: #0369a1;    --sky-bg: #f0f9ff;    --sky-border: #bae6fd;
   --green: #047857;  --green-bg: #ecfdf5;  --green-border: #a7f3d0;
   --amber: #b45309;  --amber-bg: #fffbeb;  --amber-border: #fde68a;
@@ -30,17 +30,17 @@
   --muted: #94a3b8;
   --faint: #64748b;
   --soft: rgb(255 255 255 / 0.07);
-  --num: #818cf8;
+  --num: #a78bfa;
   --num-ink: #0f1520;
 
-  --indigo: #a5b4fc; --indigo-bg: rgb(99 102 241 / 0.16);  --indigo-border: rgb(129 140 248 / 0.38);
+  --violet: #c4b5fd; --violet-bg: rgb(139 92 246 / 0.17);  --violet-border: rgb(167 139 250 / 0.42);
   --sky: #7dd3fc;    --sky-bg: rgb(14 165 233 / 0.14);     --sky-border: rgb(56 189 248 / 0.34);
   --green: #6ee7b7;  --green-bg: rgb(16 185 129 / 0.14);   --green-border: rgb(52 211 153 / 0.34);
   --amber: #fcd34d;  --amber-bg: rgb(245 158 11 / 0.13);   --amber-border: rgb(251 191 36 / 0.34);
   --rose: #fda4af;   --rose-bg: rgb(244 63 94 / 0.14);     --rose-border: rgb(251 113 133 / 0.36);
 }
 
-.indigo { --tone: var(--indigo); --tone-bg: var(--indigo-bg); --tone-border: var(--indigo-border); }
+.violet { --tone: var(--violet); --tone-bg: var(--violet-bg); --tone-border: var(--violet-border); }
 .sky { --tone: var(--sky); --tone-bg: var(--sky-bg); --tone-border: var(--sky-border); }
 .green { --tone: var(--green); --tone-bg: var(--green-bg); --tone-border: var(--green-border); }
 .amber { --tone: var(--amber); --tone-bg: var(--amber-bg); --tone-border: var(--amber-border); }
@@ -141,16 +141,11 @@ code, .cmd, .card > b, .chip, .num, .big {
 svg.line path, .arrow path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 svg.line { color: var(--faint); }
 
-/* A numbered or plain row: text on the left, a command on the right. */
-.step { flex-direction: row; align-items: center; gap: 14px; }
-.step b { font-size: 14px; }
-.step .grow span { font-size: 12px; color: var(--muted); }
-
-/* You send -> the skill -> you get. */
-.io { display: grid; grid-template-columns: 1fr 40px 1.35fr 40px 1fr; align-items: stretch; }
-.io .card { justify-content: flex-start; gap: 6px; height: 100%; }
-.io .card > b { font-family: inherit; font-size: 14px; }
-.io .arrow { width: 40px; }
-.io ul { margin: 0; padding-left: 16px; font-size: 12.5px; line-height: 1.55; }
-.io li + li { margin-top: 3px; }
-.io .cmd { align-self: flex-start; }
+/* One slide, read left to right: compact nodes joined by arrows. */
+.flow { display: flex; align-items: stretch; }
+.flow .node { flex: 1 1 0; min-width: 0; justify-content: flex-start; gap: 3px; padding: 10px 12px; }
+.flow .node > b { font-family: inherit; font-size: 12.5px; line-height: 1.35; }
+.flow .node > span { font-size: 11px; line-height: 1.45; }
+.flow .node .cmd { align-self: flex-start; margin-top: 3px; padding: 3px 7px; font-size: 11px; }
+.flow .arrow { width: 22px; }
+.kicker { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tone, var(--muted)); }

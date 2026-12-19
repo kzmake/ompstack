@@ -5,66 +5,36 @@
 <title>ompstack: which skill to call</title>
 <link rel="stylesheet" href="figure.css">
 <style>
-  .ask { flex: 1 1 0; }
-  .work { flex: 1.25 1 0; }
-  .work .card { flex: 1; justify-content: flex-start; gap: 8px; padding: 16px 18px; }
-  .work .card > span { font-size: 12.5px; }
-  .sub { margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--tone); }
-  .after { margin-top: 16px; }
-  .after .card { flex: 1 1 0; justify-content: flex-start; gap: 6px; }
-  .after .cmd { align-self: flex-start; }
+  .cmds { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; margin-top: 3px; }
+  .cmds .cmd { margin-top: 0; }
+  .aside { margin-left: 14px; }
 </style>
 
-<div class="figure col">
-  <div class="row">
-    <div class="col ask">
-      <div class="label" data-en="1 · Shape the ask" data-ja="1 · 依頼を整える"></div>
-      <div class="col gap grow">
-        <div class="card grow tone sky">
-          <b>/skill:in-your-own-words</b>
-          <span data-en="The agent restates your goal and the problem. You correct it before it starts." data-ja="エージェントがあなたのゴールと課題を自分の言葉で言い直します。着手前にずれを直せます。"></span>
-        </div>
-        <div class="card grow tone sky">
-          <b>/skill:reframe</b>
-          <span data-en="Teaches the expert words for what you are building, then rewrites your description with them." data-ja="作ろうとしているものの専門用語を教え、その言葉であなたの説明を書き直します。"></span>
-        </div>
-        <div class="card grow tone sky">
-          <b>/skill:sharpen</b>
-          <span data-en="Rewrites your prompt deeper, not bigger. It returns the prompt and does not do the task." data-ja="プロンプトを「大きく」ではなく「深く」書き直します。プロンプトを返すだけで、タスクは実行しません。"></span>
-        </div>
-      </div>
-    </div>
-
-    <div class="arrow" style="padding-top: 26px"><svg width="44" height="12" viewBox="0 0 44 12"><path d="M3 6h36M33 1l6 5-6 5"/></svg></div>
-
-    <div class="col work">
-      <div class="label" data-en="2 · Do the work" data-ja="2 · 作業を任せる"></div>
-      <div class="card tone indigo">
-        <div class="cmd" style="align-self: flex-start" data-en="/skill:poteto-mode &lt;goal, and how to check it&gt;" data-ja="/skill:poteto-mode &lt;ゴールと、その確かめ方&gt;"></div>
-        <span data-en="It restates the goal, picks a playbook, runs the other skills as its steps need them, and shows the evidence." data-ja="ゴールを言い直し、プレイブックを選び、手順に応じて他のスキルを使い、証拠を示します。"></span>
-        <div class="sub" data-en="Picks a playbook" data-ja="プレイブックを選ぶ"></div>
-        <div class="chips" style="margin-top: 0">
-          <span class="chip">bug-fix</span><span class="chip">feature</span><span class="chip">refactoring</span><span class="chip">investigation</span><span class="chip">perf-issue</span><span class="chip">prototype</span><span class="chip">shipping</span><span class="chip">…</span>
-        </div>
-        <div class="sub" data-en="Runs skills as steps need them" data-ja="手順に応じてスキルを使う"></div>
-        <div class="chips" style="margin-top: 0">
-          <span class="chip">architect</span><span class="chip">arena</span><span class="chip">swarm</span><span class="chip">interrogate</span><span class="chip">unslop</span><span class="chip">no-comments</span><span class="chip">…</span>
-        </div>
-      </div>
+<div class="figure flow">
+  <div class="card node tone sky" style="flex: 1.35">
+    <div class="kicker" data-en="1 · shape the ask" data-ja="1 · 依頼を整える"></div>
+    <div class="cmds">
+      <div class="cmd">/skill:in-your-own-words</div>
+      <div class="cmd">/skill:reframe</div>
+      <div class="cmd">/skill:sharpen</div>
     </div>
   </div>
-
-  <div class="row gap after">
-    <div class="card tone amber">
-      <div class="label" style="margin-bottom: 0" data-en="3 · Before review" data-ja="3 · レビューの前に"></div>
-      <div class="cmd">/skill:no-comments</div>
-      <span data-en="A reviewer that did not write the code strips the comments. The code a comment was excusing gets fixed." data-ja="そのコードを書いていないレビュアーがコメントを削ります。コメントが言い訳していたコードは直します。"></span>
-    </div>
-    <div class="card dashed">
-      <div class="label" style="margin-bottom: 0" data-en="Any time · Not sure which skill fits?" data-ja="いつでも · どのスキルか迷ったら"></div>
-      <div class="cmd" data-en="/skill:poteto-help &lt;question&gt;" data-ja="/skill:poteto-help &lt;質問&gt;"></div>
-      <span data-en="For a question, it answers and hands you a prompt to send. It does not start the work." data-ja="質問には、答えと送るべきプロンプトを返します。作業は始めません。"></span>
-    </div>
+  <div class="arrow"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 6h12M9 1.5l5 4.5-5 4.5"/></svg></div>
+  <div class="card node tone violet" style="flex: 1.2">
+    <div class="kicker" data-en="2 · do the work" data-ja="2 · 作業を任せる"></div>
+    <div class="cmd">/skill:poteto-mode</div>
+    <span data-en="Picks a playbook, runs the skills its steps need, shows the evidence." data-ja="プレイブックを選び、必要なスキルを使い、証拠を示します。"></span>
+  </div>
+  <div class="arrow"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M2 6h12M9 1.5l5 4.5-5 4.5"/></svg></div>
+  <div class="card node tone amber" style="flex: 1.1">
+    <div class="kicker" data-en="3 · before review" data-ja="3 · レビューの前に"></div>
+    <div class="cmd">/skill:no-comments</div>
+    <span data-en="A fresh reviewer strips the comments." data-ja="別のレビュアーがコメントを削ります。"></span>
+  </div>
+  <div class="card node dashed aside" style="flex: 1.05">
+    <div class="kicker" data-en="any time" data-ja="いつでも"></div>
+    <div class="cmd">/skill:poteto-help</div>
+    <span data-en="Not sure which skill fits? Ask." data-ja="どのスキルか迷ったら質問します。"></span>
   </div>
 </div>
 

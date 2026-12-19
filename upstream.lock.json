@@ -4,6 +4,7 @@
   "commit": "21fd23b108e61ccfbc99f48a07a3168dbec8e052",
   "committedAt": "2026-12-16T15:48:39-08:00",
   "version": "0.15.51",
+  "updatedAt": "2026-12-04T02:00:21.000Z",
   "trees": {
     "pstack": "defc4895e1ba72b7192d051a9560ee9d0c6ad363",
     "harness/pstack/claude-code/skills": "ecbf6139f7a11f80fe8fc214974fff466199bb67"
